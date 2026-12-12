@@ -1,68 +1,57 @@
 const test = require('node:test');
 const assert = require('node:assert');
- 
-const { getStudentInfo } = require('./app');
- 
-// Test Case 1: Verify student ID
+
+const { getStudentInfo, getGrade } = require('./app');
+
+const student = {
+    id: 102,
+    name: 'Sara Khan',
+    course: 'Computer Science',
+    semester: 6
+};
+
+// Student information tests
 test('Student ID should be correct', () => {
- 
-    const student = {
-        id: 102,
-        name: 'Sara Khan',
-        course: 'Computer Science',
-        semester: 6
-    };
- 
-    const result = getStudentInfo(student);
- 
-    assert.strictEqual(result.id, 102);
- 
+    assert.strictEqual(getStudentInfo(student).id, 102);
 });
- 
-// Test Case 2: Verify student name
+
 test('Student name should be correct', () => {
- 
-    const student = {
-        id: 102,
-        name: 'Sara Khan',
-        course: 'Computer Science',
-        semester: 6
-    };
- 
-    const result = getStudentInfo(student);
- 
-    assert.strictEqual(result.name, 'Sara Khan');
- 
+    assert.strictEqual(getStudentInfo(student).name, 'Sara Khan');
 });
- 
-// Test Case 3: Verify student course
+
 test('Student course should be correct', () => {
- 
-    const student = {
-        id: 102,
-        name: 'Sara Khan',
-        course: 'Computer Science',
-        semester: 6
-    };
- 
-    const result = getStudentInfo(student);
- 
-    assert.strictEqual(result.course, 'Computer Science');
- 
+    assert.strictEqual(getStudentInfo(student).course, 'Software Engineering');
 });
- 
-// Test Case 4: Verify student semester
+
 test('Student semester should be correct', () => {
- 
-    const student = {
-        id: 102,
-        name: 'Sara Khan',
-        course: 'Computer Science',
-        semester: 6
-    };
- 
-    const result = getStudentInfo(student);
- 
-    assert.strictEqual(result.semester, 6);
- 
+    assert.strictEqual(getStudentInfo(student).semester, 6);
+});
+
+// Grade tests
+test('getGrade: A grade', () => {
+    assert.strictEqual(getGrade(90), 'A');
+});
+
+test('getGrade: B grade', () => {
+    assert.strictEqual(getGrade(75), 'B');
+});
+
+test('getGrade: C grade', () => {
+    assert.strictEqual(getGrade(65), 'C');
+});
+
+test('getGrade: D grade', () => {
+    assert.strictEqual(getGrade(55), 'D');
+});
+
+test('getGrade: F grade', () => {
+    assert.strictEqual(getGrade(30), 'F');
+});
+
+test('getGrade: boundary 80', () => {
+    assert.strictEqual(getGrade(80), 'A');
+});
+
+test('getGrade: boundary 79', () => {
+    assert.strictEqual(getGrade(79), 'B');
 });
