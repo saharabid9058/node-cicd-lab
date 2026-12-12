@@ -1,15 +1,25 @@
-![CI](https://github.com/YOUR_USERNAME/node-cicd-lab/actions/workflows/ci.yml/badge.svg)
+![Node.js CI CD Pipeline](https://github.com/saharabid9058/node-cicd-lab/actions/workflows/ci.yml/badge.svg)
 
 # Node.js CI/CD Lab
 
-A small Student Management application used to practise CI/CD with GitHub Actions.
+A small Student Management application built to practise CI/CD with Node.js and GitHub Actions.
 
 ## Commands
 
+Run the application:
+
 ```
-npm start        # run the application
-npm test         # run the automated tests
-npm run build    # create the dist/ release folder
+npm start
 ```
 
-Dependency caching is enabled in the pipeline.
+Run the automated tests:
+
+```
+npm test
+```
+
+Create the build in the `dist/` folder:
+
+```
+npm run build
+```
