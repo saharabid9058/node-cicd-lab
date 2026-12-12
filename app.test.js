@@ -20,7 +20,7 @@ test('Student name should be correct', () => {
 });
 
 test('Student course should be correct', () => {
-    assert.strictEqual(getStudentInfo(student).course, 'Software Engineering');
+    assert.strictEqual(getStudentInfo(student).course, 'Computer Science');
 });
 
 test('Student semester should be correct', () => {
