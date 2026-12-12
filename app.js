@@ -1,7 +1,7 @@
 const student = {
     id: 102,
     name: "Sara Ahmed",
-    course: "Computer Science",
+    course: "Software Engineering",
     semester: 6
 };
  
@@ -15,6 +15,14 @@ function getStudentInfo(student) {
     };
 }
  
+
+function getGrade(marks) {
+  if (marks >= 80) return "A";
+  if (marks >= 70) return "B";
+  if (marks >= 60) return "C";
+  if (marks >= 50) return "D";
+  return "F";
+}
 // Display student information
 function displayStudent(student) {
     console.log("================================");
@@ -40,5 +48,6 @@ if (require.main === module) {
 // Export functions for testing
 module.exports = {
     getStudentInfo,
-    displayStudent
+    displayStudent,
+    getGrade
 };
