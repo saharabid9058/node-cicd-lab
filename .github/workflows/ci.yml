@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+env:
+  APP_ENV: staging
 
 jobs:
   build:
@@ -52,6 +56,9 @@ jobs:
         with:
           name: node-cicd-release
           path: deployment/
+
+      - name: Print Environment
+        run: echo "Deploying to ${{ env.APP_ENV }} environment"
 
       - name: Display Deployment Files
         run: ls -R deployment/
