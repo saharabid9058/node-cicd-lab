@@ -77,4 +77,4 @@ jobs:
       - name: Smoke Test Deployed Application
         working-directory: deployment
         run: |
-          node app.js | grep "Application executed successfully!"
+                    node app.js | grep "Something else"
