@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 env:
-  APP_ENV: staging
+  APP_ENV: production
 
 jobs:
   build:
@@ -23,7 +23,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-            - name: Setup Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
@@ -73,3 +73,8 @@ jobs:
       - name: Start Deployed Application
         working-directory: deployment
         run: node app.js
+
+      - name: Smoke Test Deployed Application
+        working-directory: deployment
+        run: |
+          node app.js | grep "Application executed successfully!"
