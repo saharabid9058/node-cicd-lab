@@ -23,3 +23,4 @@ Create the build in the `dist/` folder:
 ```
 npm run build
 ```
+Dependency caching is enabled in the CI pipeline.
