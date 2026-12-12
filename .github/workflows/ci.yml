@@ -53,10 +53,11 @@ jobs:
         run: ls -R deployment/
  
       - name: Verify Deployment Files
-        run: |
-          test -f deployment/app.js
-          test -f deployment/package.json
-          echo "Deployment files verified successfully."
+  run: |
+    test -f deployment/wrong-file.js
+    test -f deployment/package.json
+    echo "Deployment files verified successfully."
+
  
       - name: Start Deployed Application
         working-directory: deployment
