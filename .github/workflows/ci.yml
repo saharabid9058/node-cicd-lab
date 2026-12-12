@@ -1,6 +1,5 @@
-name: Node.js CI Pipeline
+name: Node.js CI CD Pipeline
  
-# Events that trigger this workflow
 on:
   push:
     branches: [main]
@@ -8,30 +7,40 @@ on:
   pull_request:
     branches: [main]
  
-# Jobs to execute
 jobs:
   test:
-    name: Run Node.js Tests
+    name: Build and Test Node.js Application
  
-    # GitHub-hosted virtual machine
     runs-on: ubuntu-latest
  
     steps:
  
-      # Step 1: Download repository source code
+      # Step 1: Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
  
-      # Step 2: Install Node.js
+      # Step 2: Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
  
-      # Step 3: Install project dependencies
+      # Step 3: Install dependencies
       - name: Install Dependencies
         run: npm install
  
-      # Step 4: Execute automated tests
+      # Step 4: Run automated tests
       - name: Run Automated Tests
         run: npm test
+ 
+      # Step 5: Build application
+      - name: Build Application
+        run: npm run build
+ 
+      # Step 6: Upload build artifact
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-cicd-release
+          path: dist/
+          retention-days: 7
